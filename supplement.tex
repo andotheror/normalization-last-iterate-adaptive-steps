@@ -1,0 +1,624 @@
+\documentclass{article}
+
+\usepackage[preprint]{aistats2027}
+\usepackage[round,authoryear]{natbib}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{url}
+
+\renewcommand{\bibname}{References}
+\renewcommand{\bibsection}{\subsubsection*{\bibname}}
+\bibliographystyle{apalike}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\begin{document}
+\runningauthor{}
+
+\onecolumn
+\begin{center}
+ {\Large\bfseries Supplement to ``Normalization and Last-Iterate Limits of
+ Large Adaptive Steps''}\\[0.75em]
+ Pahan Dewasurendra
+\end{center}
+
+This supplement gives complete proofs of the inverse-mean geometry, the
+corrected averaging theorem, the logistic contradiction, and the
+finite-temperature last-iterate separation. The final sections document the
+mechanical and source audits. Numbering is local to the supplement.
+
+\section{Transformed Gradient Descent}
+\label{app:setup}
+
+Let $a_i=y_ix_i$ be signed examples with $\|a_i\|\le1$. For a positive,
+strictly decreasing, twice differentiable loss $\ell$, define
+\begin{equation}
+ \cL(w)=\frac1n\sum_{i=1}^n\ell(a_i^\top w),
+ \qquad
+ \Phi(w)=-\ell^{-1}(\cL(w)).
+ \label{eq:app-objective}
+\end{equation}
+The chain rule gives
+\begin{equation}
+ \nabla\Phi(w)=-(\ell^{-1})'(\cL(w))\nabla\cL(w).
+ \label{eq:app-chain}
+\end{equation}
+Thus constant-step GD on $\Phi$ is GD on $\cL$ with a risk-dependent step.
+For $\ell(z)=e^{-z}$,
+\[
+ \Phi(w)=\log\cL(w),
+ \qquad
+ w_{t+1}=w_t-\frac{\eta}{\cL(w_t)}\nabla\cL(w_t).
+\]
+For $\ell(z)=\log(1+e^{-z})$,
+\[
+ \Phi(w)=\log(e^{\cL(w)}-1),
+ \qquad
+ w_{t+1}=w_t-
+ \eta\frac{e^{\cL(w_t)}}{e^{\cL(w_t)}-1}\nabla\cL(w_t).
+\]
+These are the schedulers analyzed by
+\citet{zhang2025arbitrarily,zhang2026minimax}.
+
+Set $g(z)=\ell(-z)$. It is positive and increasing, and
+\begin{equation}
+ \Phi(w)=g^{-1}\!\left(\frac1n\sum_{i=1}^n g(-a_i^\top w)\right).
+ \label{eq:app-mean}
+\end{equation}
+
+\section{Convexity and Lipschitz Geometry}
+\label{app:geometry}
+
+We derive the local Hessian criterion used in the main paper. Its global
+form is the classical quasi-arithmetic-mean characterization of
+\citet{pales2021envelopes}.
+
+\begin{proposition}[Exact Hessian criterion]
+\label{prop:app-hessian}
+Let $g\in C^2(\R)$ satisfy $g',g''>0$ and define
+\[
+ \cM_g(z)=g^{-1}\!\left(\frac1n\sum_i g(z_i)\right).
+\]
+Put
+\[
+ H(s)=\frac{g'(g^{-1}(s))^2}{g''(g^{-1}(s))}.
+\]
+At a point $z$, the Hessian of $\cM_g$ is positive semidefinite if and only
+if
+\begin{equation}
+ H\!\left(\frac1n\sum_i g(z_i)\right)
+ \ge\frac1n\sum_iH(g(z_i)).
+ \label{eq:app-H}
+\end{equation}
+Consequently, $\cM_g$ is convex for every arity if and only if $H$ is
+concave.
+\end{proposition}
+
+\begin{proof}
+Let $y=\cM_g(z)$, so $g(y)=n^{-1}\sum_i g(z_i)$. Implicit differentiation
+gives
+\begin{equation}
+ \partial_i\cM_g(z)=\frac{g'(z_i)}{ng'(y)}.
+ \label{eq:app-gradient-coordinate}
+\end{equation}
+Writing $v_i=g'(z_i)$, a second differentiation gives
+\begin{equation}
+ \nabla^2\cM_g(z)=D-\alpha vv^\top,
+ \label{eq:app-rank-one}
+\end{equation}
+where
+\[
+ D=\frac1{ng'(y)}\operatorname{diag}(g''(z_i)),
+ \qquad
+ \alpha=\frac{g''(y)}{n^2g'(y)^3}.
+\]
+The matrix $D$ is positive definite. A diagonal matrix minus a positive
+rank-one matrix is positive semidefinite if and only if
+$\alpha v^\top D^{-1}v\le1$. Here this condition is
+\[
+ \frac{g''(y)}{ng'(y)^2}
+ \sum_i\frac{g'(z_i)^2}{g''(z_i)}\le1,
+\]
+which rearranges to \eqref{eq:app-H}. Concavity of $H$ is sufficient by
+Jensen's inequality. It is necessary because the criterion holds for every
+finite collection of points in the range of $g$. Continuity upgrades finite
+Jensen concavity to concavity.
+\end{proof}
+
+The form in Proposition~\ref{prop:app-hessian} agrees exactly with the
+generator-ratio condition in the classical theorem. Let
+\[
+ Q(x)=\frac{g'(x)}{g''(x)}.
+\]
+Since $H(g(x))=g'(x)Q(x)$, whenever the derivatives exist,
+\begin{equation}
+ \frac{dH}{ds}(g(x))=1+Q'(x),
+ \qquad
+ \frac{d^2H}{ds^2}(g(x))=\frac{Q''(x)}{g'(x)}.
+ \label{eq:app-equivalence}
+\end{equation}
+Thus concavity of $H$ is equivalent to concavity of $g'/g''$. The complete
+regularity theorem of \citet{pales2021envelopes} does not require the extra
+derivatives used in \eqref{eq:app-equivalence}.
+
+\begin{lemma}[Lipschitz criterion]
+\label{lem:app-lipschitz}
+Define
+\[
+ J(s)=g'(g^{-1}(s)),
+ \quad
+ C_g=\sup_{n,s_1,\ldots,s_n}
+ \frac{n^{-1}\sum_iJ(s_i)}{J(n^{-1}\sum_i s_i)}.
+\]
+If $\|a_i\|\le1$, then the objective in \eqref{eq:app-mean} is
+$C_g$-Lipschitz. In particular, a concave $J$ gives $C_g\le1$.
+\end{lemma}
+
+\begin{proof}
+Equation \eqref{eq:app-gradient-coordinate} shows that all coordinate
+derivatives are positive and that their sum is
+\[
+ \frac{n^{-1}\sum_i g'(z_i)}{g'(\cM_g(z))}
+ =\frac{n^{-1}\sum_iJ(g(z_i))}{J(n^{-1}\sum_i g(z_i))}\le C_g.
+\]
+After composition with $z_i=-a_i^\top w$, the gradient is a signed convex
+combination with total mass at most $C_g$. Its Euclidean norm is at most
+$C_g$. Jensen's inequality proves the final statement.
+\end{proof}
+
+For increasing logistic $g(z)=\log(1+e^z)$, let $s=g(z)$. Then
+$e^z=e^s-1$ and
+\begin{equation}
+ J(s)=1-e^{-s},
+ \qquad
+ H(s)=e^s-1.
+ \label{eq:app-logistic-JH}
+\end{equation}
+The first function is concave and the second is strictly convex. Therefore
+the inverse-logistic mean is one-Lipschitz but nonconvex at every
+heterogeneous score vector. For $g(z)=e^z$, both functions equal $s$.
+
+\section{Proof of the Corrected Averaging Theorem}
+\label{app:corrected}
+
+Assume a unit $w^\star$ satisfies $a_i^\top w^\star\ge\gamma$. We prove the
+stronger exact statement from which the post-burn-in bound follows.
+
+\begin{theorem}[Corrected inverse-mean bound]
+\label{thm:app-corrected}
+Suppose $H$ is concave and $C=C_g<\infty$. Let
+$w_{k+1}=w_k-\eta\nabla\Phi(w_k)$ with $w_0=0$. Put
+$N=t+1$, $x=\gamma^2N$, and
+$\bar w_t=N^{-1}\sum_{k=0}^{N-1}w_k$. If $x\ge C/2$, then
+\begin{equation}
+ \Phi(\bar w_t)
+ \le-\frac\eta2(x-C).
+ \label{eq:app-corrected-exact}
+\end{equation}
+If $t\ge C/\gamma^2$, then
+\begin{equation}
+ \cL(\bar w_t)\le\ell(\gamma^2\eta/2).
+ \label{eq:app-corrected-risk}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At any $w$, equation \eqref{eq:app-gradient-coordinate} gives
+\begin{equation}
+ \nabla\Phi(w)=-\sum_iq_i a_i,
+ \qquad
+ q_i=\frac{g'(-a_i^\top w)}{ng'(\Phi(w))}>0.
+ \label{eq:app-q}
+\end{equation}
+Let $s=\sum_iq_i$. Lemma~\ref{lem:app-lipschitz} gives $s\le C$. Also,
+\begin{equation}
+ \|\nabla\Phi(w)\|\le s,
+ \qquad
+ \ip{\nabla\Phi(w)}{w^\star}
+ =-\sum_iq_i a_i^\top w^\star\le-\gamma s.
+ \label{eq:app-gradient-bounds}
+\end{equation}
+
+Choose
+\begin{equation}
+                       u_2=\frac{C\eta}{2\gamma}w^\star.
+ \label{eq:app-u2}
+\end{equation}
+Equations \eqref{eq:app-gradient-bounds} imply
+\begin{equation}
+ 2\ip{\nabla\Phi(w)}{u_2}+\eta\|\nabla\Phi(w)\|^2
+ \le-C\eta s+\eta s^2\le0.
+ \label{eq:app-cancellation}
+\end{equation}
+For any $u_1$, let $u=u_1+u_2$. Expanding one update and using
+\eqref{eq:app-cancellation},
+\begin{align}
+ \|w_{k+1}-u\|^2
+ &\le\|w_k-u\|^2
+   +2\eta\ip{\nabla\Phi(w_k)}{u_1-w_k} \\
+ &\le\|w_k-u\|^2
+   +2\eta(\Phi(u_1)-\Phi(w_k)).
+ \label{eq:app-one-step}
+\end{align}
+The last line uses convexity, which follows from
+Proposition~\ref{prop:app-hessian}. Rearranging and summing gives
+\begin{equation}
+ \frac1N\sum_{k=0}^{N-1}\Phi(w_k)
+ \le\Phi(u_1)+\frac{\|u_1+u_2\|^2}{2\eta N}.
+ \label{eq:app-telescope}
+\end{equation}
+
+For every $R\ge0$, the margin condition and monotonicity of $g$ give
+\begin{equation}
+ \Phi(Rw^\star)
+ =\cM_g(-Ra_1^\top w^\star,\ldots,-Ra_n^\top w^\star)
+ \le-\gamma R.
+ \label{eq:app-ray}
+\end{equation}
+Set
+\begin{equation}
+ u_1=\frac\eta\gamma\left(x-\frac C2\right)w^\star.
+ \label{eq:app-u1}
+\end{equation}
+This is a nonnegative multiple of $w^\star$ because $x\ge C/2$, and
+$u_1+u_2=(\eta x/\gamma)w^\star$. Substituting
+\eqref{eq:app-ray} and \eqref{eq:app-u1} into
+\eqref{eq:app-telescope} gives
+\begin{align}
+ \frac1N\sum_{k=0}^{N-1}\Phi(w_k)
+ &\le-\eta\left(x-\frac C2\right)
+   +\frac{\eta^2x^2/\gamma^2}{2\eta N} \\
+ &=-\eta\left(x-\frac C2\right)+\frac{\eta x}{2}
+ =-\frac\eta2(x-C).
+\end{align}
+Jensen's inequality proves \eqref{eq:app-corrected-exact}. If
+$t\ge C/\gamma^2$, then
+$x=\gamma^2(t+1)\ge C+\gamma^2$. Since
+$\cL(w)=g(\Phi(w))$ and $\ell(r)=g(-r)$, monotonicity proves
+\eqref{eq:app-corrected-risk}.
+\end{proof}
+
+\section{Proof of the Logistic Contradiction}
+\label{app:logistic}
+
+Let
+\[
+ h=(1,-2)/\sqrt5,
+ \qquad
+ e=(1,2)/\sqrt5,
+\]
+and form a dataset with one $h$ and nine $e$ vectors, all with positive
+labels. Both vectors have norm one. For every unit $w$,
+\[
+ \min\{w^\top h,w^\top e\}
+ \le w^\top\frac{h+e}{2}
+ \le\left\|\frac{h+e}{2}\right\|=\frac1{\sqrt5}.
+\]
+The unit vector $(1,0)$ attains equality on both points, so the maximum margin
+is exactly $\gamma=1/\sqrt5$.
+
+For logistic loss, direct differentiation of
+$\Phi(w)=\log(e^{\cL(w)}-1)$ gives the update
+\begin{equation}
+ w_{t+1}=w_t+\eta\frac{e^{\cL(w_t)}}{e^{\cL(w_t)}-1}
+ \frac1{10}\sum_{i=1}^{10}
+ \frac{a_i}{1+e^{a_i^\top w_t}}.
+ \label{eq:app-logistic-update}
+\end{equation}
+At $w_0=0$, the outer multiplier equals two and every inner weight equals
+one half. Hence
+\begin{equation}
+                        w_1=\eta\bar a,
+                        \qquad \bar a=\frac{h+9e}{10}.
+ \label{eq:app-w1}
+\end{equation}
+
+\begin{lemma}[Five-step large-scale limit]
+\label{lem:app-five}
+For each fixed $1\le t\le5$,
+\begin{equation}
+ \frac{w_t}{\eta}\longrightarrow
+ \theta_t=\bar a+\frac{t-1}{10}h
+ \qquad\text{as }\eta\to\infty.
+ \label{eq:app-theta}
+\end{equation}
+Moreover,
+\begin{equation}
+ h^\top\theta_t=\frac{5t-27}{50}<0,
+ \qquad
+ e^\top\theta_t=\frac{45-3t}{50}>0.
+ \label{eq:app-theta-signs}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equation \eqref{eq:app-w1} proves the base case. Using
+$h^\top h=e^\top e=1$ and $h^\top e=-3/5$ gives
+\eqref{eq:app-theta-signs} by direct arithmetic.
+
+Suppose \eqref{eq:app-theta} holds at a fixed $t\le4$. The strict signs in
+\eqref{eq:app-theta-signs} imply
+\[
+ \frac1{1+e^{h^\top w_t}}\to1,
+ \qquad
+ \frac1{1+e^{e^\top w_t}}\to0.
+\]
+The hard logistic term grows linearly in $\eta$, so
+$\cL(w_t)\to\infty$ and
+$e^{\cL(w_t)}/(e^{\cL(w_t)}-1)\to1$. Dividing
+\eqref{eq:app-logistic-update} by $\eta$ shows that the next scaled update is
+$h/10+o(1)$. This proves the induction.
+\end{proof}
+
+Now average $w_0,\ldots,w_5$. From \eqref{eq:app-theta-signs},
+\begin{align}
+ \lim_{\eta\to\infty}\frac{h^\top\bar w_5}{\eta}
+ &=\frac16\sum_{t=1}^5\frac{5t-27}{50}=-\frac15, \\
+ \lim_{\eta\to\infty}\frac{e^\top\bar w_5}{\eta}
+ &=\frac16\sum_{t=1}^5\frac{45-3t}{50}=\frac35.
+\end{align}
+Therefore
+\begin{align}
+ \frac{\cL(\bar w_5)}{\eta}
+ &=\frac1{10\eta}\log(1+e^{-h^\top\bar w_5})
+   +\frac9{10\eta}\log(1+e^{-e^\top\bar w_5}) \\
+ &\longrightarrow\frac1{10}\cdot\frac15=\frac1{50}.
+ \label{eq:app-risk-limit}
+\end{align}
+The exact claimed coefficient at $t=5$ is
+\[
+ \frac{(\gamma^2(t+1))^2-1}{4\gamma^2(t+1)}
+ =\frac{(6/5)^2-1}{4(6/5)}=\frac{11}{120}.
+\]
+The proposed upper bound tends to zero, whereas
+\eqref{eq:app-risk-limit} tends to infinity before division by $\eta$.
+This proves the contradiction.
+
+\section{Exact Exponential Cycle}
+\label{app:cycle}
+
+Define
+\[
+ u_1=(-8,-2)/9,
+ \qquad u_2=(0,9)/9,
+ \qquad u_3=(4,-8)/9.
+\]
+Their squared norms are $68/81$, $1$, and $80/81$, respectively. Also,
+\begin{equation}
+                         u_1+2u_2+2u_3=0.
+ \label{eq:app-zero-combination}
+\end{equation}
+Fix $m\ge10$, put $T=5m$, $\gamma=T^{-1/2}$,
+$r=(1-\gamma^2)^{1/2}$, and take $a_i=(\gamma,ru_i)$. The unit vector $e_1$
+attains margin $\gamma$. Conversely, \eqref{eq:app-zero-combination} shows
+that the convex combination with weights $(1,2,2)/5$ equals
+$(\gamma,0,0)$. For every unit $w$,
+\[
+ \min_i a_i^\top w
+ \le\frac15(a_1+2a_2+2a_3)^\top w
+ \le\gamma.
+\]
+Hence the maximum margin is exactly $\gamma$.
+
+For exponential loss, the transformed objective is
+\begin{equation}
+ \Phi(w)=\log\left(\frac13\sum_{i=1}^3e^{-a_i^\top w}\right).
+ \label{eq:app-lse}
+\end{equation}
+Its gradient update is a softmax-weighted average of the $a_i$. Starting at
+zero, write
+\begin{equation}
+                     w_t=\eta(\gamma t,r z_t^{(\eta)}).
+ \label{eq:app-decomposition}
+\end{equation}
+The axial term in every score is the same and cancels from the softmax. Thus
+\begin{equation}
+ z_{t+1}^{(\eta)}=z_t^{(\eta)}+
+ \sum_i p_{i,t}^{(\eta)}u_i,
+ \qquad
+ p_{i,t}^{(\eta)}=
+ \frac{e^{-\eta r^2u_i^\top z_t^{(\eta)}}}
+ {\sum_j e^{-\eta r^2u_j^\top z_t^{(\eta)}}}.
+ \label{eq:app-softmax-recursion}
+\end{equation}
+
+At zero temperature, the first update is the uniform mean
+\[
+ z_1=\frac{u_1+u_2+u_3}{3}=(-4,-1)/27.
+\]
+Every later update chooses the unique minimum-score vector. Let $s_t=27z_t$.
+Since $u_i=(9u_i)/9$, the inner products are the displayed integer scores
+divided by $243$:
+\begin{center}
+\begin{tabular}{@{}cclc@{}}
+\toprule
+$t$ & $s_t$ & $s_t^\top(9u_1,9u_2,9u_3)$ & chosen update\\
+\midrule
+1 & $(-4,-1)$ & $(34,-9,-8)$ & $u_2$\\
+2 & $(-4,26)$ & $(-20,234,-224)$ & $u_3$\\
+3 & $(8,2)$ & $(-68,18,16)$ & $u_1$\\
+4 & $(-16,-4)$ & $(136,-36,-32)$ & $u_2$\\
+5 & $(-16,23)$ & $(82,207,-248)$ & $u_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last update adds $27u_3=(12,-24)$ and returns to $(-4,-1)$. Thus states
+one through five repeat. Every decision is strict, and the smallest gap
+between the minimum and second-smallest score is
+\begin{equation}
+                              \Delta=\frac1{243}.
+ \label{eq:app-delta}
+\end{equation}
+At every $T=5m$, the state is $s_T=(-16,23)$ and
+\begin{equation}
+             \min_i u_i^\top z_T=-\frac{248}{243}.
+ \label{eq:app-support}
+\end{equation}
+The normalized data margins at time $T$ are
+\[
+ \frac{a_i^\top w_T}{\eta}
+ =\gamma^2T+r^2u_i^\top z_T.
+\]
+Because $\gamma^2T=1$ and $r^2=1-1/T$, the minimum is
+\begin{align}
+ 1-\left(1-\frac1{5m}\right)\frac{248}{243}
+ &=-\frac{25m-248}{1215m} \\
+ &=-c_m<0.
+ \label{eq:app-cm}
+\end{align}
+
+\section{Finite-Temperature Transfer}
+\label{app:temperature}
+
+We now compare the soft recursion \eqref{eq:app-softmax-recursion} with the
+strict cycle. Let
+\[
+ e_t=\|z_t^{(\eta)}-z_t\|.
+\]
+The first update is uniform at every temperature, so $e_1=0$.
+
+Suppose $e_t\le\Delta/4$. The change in any pairwise score difference is at
+most
+\[
+ \|u_i-u_j\|e_t\le2e_t\le\Delta/2.
+\]
+The selected zero-temperature vector therefore retains a gap at least
+$\Delta/2$ over each of the two wrong vectors. Their total softmax mass is at
+most
+\begin{equation}
+                        2e^{-\eta r^2\Delta/2}.
+ \label{eq:app-wrong-mass}
+\end{equation}
+Every $u_i$ has norm at most one. The difference between the weighted update
+and the selected update is at most twice the wrong mass, so
+\begin{equation}
+ e_{t+1}\le e_t+4e^{-\eta r^2\Delta/2}.
+ \label{eq:app-error-recursion}
+\end{equation}
+Induction gives
+\begin{equation}
+                       e_t\le4t e^{-\eta r^2\Delta/2}
+ \label{eq:app-error-bound}
+\end{equation}
+as long as the right side is at most $\Delta/4$. The condition
+\begin{equation}
+ \eta r^2\ge\frac2\Delta
+ \log\max\left\{\frac{16T}{\Delta},\frac{8T}{c_m}\right\}
+ \label{eq:app-eta-condition}
+\end{equation}
+ensures this requirement simultaneously for all $t\le T$ and gives
+$e_T\le c_m/2$.
+
+Choose an index attaining the minimum in \eqref{eq:app-support}. Its
+finite-temperature normalized margin is at most
+\[
+ 1+r^2\min_i u_i^\top z_T+r^2e_T
+ \le-c_m+e_T\le-c_m/2.
+\]
+The corresponding exponential-loss term is at least
+$e^{\eta c_m/2}$, so
+\begin{equation}
+                         \cL(w_T)\ge\frac13e^{\eta c_m/2}.
+ \label{eq:app-last-lower}
+\end{equation}
+On the same dataset, Theorem~\ref{thm:app-corrected} applies with $C=1$ and
+$\gamma^2=1/T$. Since $t=T$, it gives
+\begin{equation}
+                         \cL(\bar w_T)\le e^{-\eta/(2T)}.
+ \label{eq:app-average-upper}
+\end{equation}
+Equations \eqref{eq:app-last-lower} and \eqref{eq:app-average-upper} prove
+the finite-temperature separation.
+
+\section{Mechanical Audits}
+\label{app:audits}
+
+The theorems are analytic. We used short deterministic programs only to
+audit arithmetic and limiting calculations.
+
+\paragraph{Inverse-mean geometry.}
+The analytic Hessian \eqref{eq:app-rank-one} was compared with centered
+finite differences at 100 seeded four-dimensional Gaussian score vectors.
+The maximum entrywise discrepancy was $2.255\times10^{-8}$. The most negative
+logistic inverse-mean Hessian eigenvalue among these checks was
+$-0.0483278$. A separate 10,000-case seeded check verified the optimized
+comparator identity in Theorem~\ref{thm:app-corrected} to tolerance
+$2\times10^{-12}$.
+
+\paragraph{Logistic trajectory.}
+At $\eta=100$, direct implementation of
+\eqref{eq:app-logistic-update} returned averaged margins
+$-18.72025314$ on $h$ and $59.23215188$ on every copy of $e$. The risk was
+$1.87202531441$. The exact claimed upper bound was
+$0.000104464144$. These values are a finite sanity check for the analytic
+limit, not evidence used in its proof.
+
+\paragraph{Five-state cycle.}
+An exact-rational implementation reproduced every integer score in the cycle
+table and checked the support $248/243$. A direct softmax simulation with
+$m=20$ and $\eta=10^4$ returned
+\[
+ \log\cL(w_{100})=102.605091415,
+ \qquad
+ \min_i a_i^\top w_{100}=-103.703703704.
+\]
+For these parameters, $c_m=7/675$ and the sufficient threshold from
+\eqref{eq:app-eta-condition} is $6318.403$.
+
+\section{Source and Scope Audit}
+\label{app:sources}
+
+We read the full 31-page final paper of \citet{zhang2026minimax}, the complete
+conference paper and supplement of \citet{zhang2025arbitrarily}, and the
+full 33-page primal-dual paper of \citet{ji2021primaldual}. The latter defines
+the unnormalized generalized sum explicitly. The proof of Lemma G.1 in the
+conference supplement exposes the rescaling step summarized in the main
+paper. The final paper restates the inverse-mean convexity claim and cites the
+generalized-sum lemma.
+
+We also read the full quasi-arithmetic-mean paper of
+\citet{pales2021envelopes}. Its Theorem 3.1 contains the global convexity
+characterization, so neither that theorem nor the generator-ratio condition
+is claimed as new here.
+
+For adjacent optimization work, we read the full papers on ordinary
+large-step logistic GD \citep{wu2023implicit,wu2024large}, Fenchel--Young
+losses \citep{bao2025anystepsize}, low-dimensional transition bounds
+\citep{crawshaw2026tight}, and stable increasing schedules
+\citep{kale2026exponential}. Their algorithms are distinct from GD on the
+inverse empirical loss.
+
+Finally, we read the full herding papers of
+\citet{gelfand2010herding,bach2012herding,harvey2014herding} and the generic
+last-iterate lower bound of \citet{kornowski2025last}. Herding recurrence and
+averaged moment convergence are prior work. The new claim is the exact
+classification construction, the finite-temperature transfer, and the
+opposite exponential risks at the adaptive method's stated burn-in.
+
+A live search through July 30, 2026 by the exact final-paper title together
+with ``correction'', ``erratum'', ``comment'', and ``last iterate'' found no
+public correction. Searches combining separable logistic regression,
+adaptive steps, inverse-loss transforms, herding, cycles, and last iterates
+found the papers cited above but no source containing either construction in
+this paper.
+
+The conclusions are deliberately limited. The logistic example disproves the
+linear averaged theorem and invalidates proofs that use the same inverse-mean
+convexity. It is not a counterexample to the Ji--Telgarsky generalized-sum
+result. The two-layer proof invokes the same convexity statement, but we do
+not claim its theorem is false. The exponential construction rules out the
+last-iterate guarantee at the exact $1/\gamma^2$ burn-in. It does not rule out
+a theorem after a larger constant multiple of $1/\gamma^2$.
+
+\bibliography{references}
+
+\end{document}
