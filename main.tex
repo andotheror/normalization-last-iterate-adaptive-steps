@@ -35,47 +35,18 @@
 ]
 
 \begin{abstract}
-Large risk-adaptive steps were recently shown to drive separable logistic
-regression to exponentially small risk after a margin-dependent burn-in,
-uniformly over the base step scale. We identify a normalization obstruction
-to this conclusion. The cited convexity theorem applies to an inverse loss of
-a \emph{sum}, while the adaptive objective uses an inverse loss of the
-empirical \emph{mean}. These transforms agree up to a constant for the
-exponential loss, but not for logistic loss.
+Large risk-adaptive steps were recently shown to drive separable logistic regression to exponentially small risk after a margin-dependent burn-in, uniformly over the base step scale. We identify a normalization obstruction to this conclusion. The cited convexity theorem applies to an inverse loss of a \emph{sum}, while the adaptive objective uses an inverse loss of the empirical \emph{mean}. These transforms agree up to a constant for the exponential loss, but not for logistic loss.
 
-We give a ten-point separable logistic instance on which the claimed
-averaged risk diverges linearly in the base scale, although its stated upper
-bound vanishes exponentially. We then characterize the valid loss class
-through quasi-arithmetic-mean geometry and prove a corrected averaged-iterate
-theorem with a sharper constant. It preserves the exponential-loss result but
-excludes logistic loss.
+We give a ten-point separable logistic instance on which the claimed averaged risk diverges linearly in the base scale, although its stated upper bound vanishes exponentially. We then characterize the valid loss class through quasi-arithmetic-mean geometry and prove a corrected averaged-iterate theorem with a sharper constant. It preserves the exponential-loss result but excludes logistic loss.
 
-Finally, even in this surviving exponential case, we show that averaging is
-essential at the stated burn-in. Three examples in dimension three induce an
-exact five-state herding cycle at zero temperature. A quantitative softmax
-transfer proves that the finite-temperature last iterate has exponentially
-growing risk at time $1/\gamma^2$, while the parameter average has
-exponentially small risk. This resolves the corresponding last-iterate
-question negatively at the published burn-in.
+Finally, even in this surviving exponential case, we show that averaging is essential at the stated burn-in. Three examples in dimension three induce an exact five-state herding cycle at zero temperature. A quantitative softmax transfer proves that the finite-temperature last iterate has exponentially growing risk at time $1/\gamma^2$, while the parameter average has exponentially small risk. This resolves the corresponding last-iterate question negatively at the published burn-in.
 \end{abstract}
 
 \section{Introduction}
 
-For separable classification, the minimizer of logistic or exponential risk
-lies at infinity. This geometry permits steps far beyond a global smoothness
-prescription. Ordinary gradient descent with a large constant step can pass
-through a nonmonotone phase and later converge faster
-\citep{wu2023implicit,wu2024large}. Recent work instead scales the step by the
-current risk. The resulting algorithm is constant-step gradient descent on an
-inverse-loss transform. It was shown to achieve exponentially small risk for
-the parameter average after $1/\gamma^2$ steps, for every base scale $\eta$
-\citep{zhang2025arbitrarily,zhang2026minimax}. Here $\gamma$ is the maximum
-margin. Since $\eta$ may be arbitrarily large, this gives risk that is
-arbitrarily small immediately after a fixed burn-in.
+For separable classification, the minimizer of logistic or exponential risk lies at infinity. This geometry permits steps far beyond a global smoothness prescription. Ordinary gradient descent with a large constant step can pass through a nonmonotone phase and later converge faster \citep{wu2023implicit,wu2024large}. Recent work instead scales the step by the current risk. The resulting algorithm is constant-step gradient descent on an inverse-loss transform. It was shown to achieve exponentially small risk for the parameter average after $1/\gamma^2$ steps, for every base scale $\eta$ \citep{zhang2025arbitrarily,zhang2026minimax}. Here $\gamma$ is the maximum margin. Since $\eta$ may be arbitrarily large, this gives risk that is arbitrarily small immediately after a fixed burn-in.
 
-We show that the logistic conclusion fails because the transformed objective
-need not be convex. The issue is not a delicate constant. The underlying
-primal-dual result of \citet{ji2021primaldual} studies the generalized sum
+We show that the logistic conclusion fails because the transformed objective need not be convex. The issue is not a delicate constant. The underlying primal-dual result of \citet{ji2021primaldual} studies the generalized sum
 \begin{equation}
  g^{-1}\!\left(\sum_i g(z_i)\right),
  \label{eq:sum-transform}
@@ -85,68 +56,39 @@ whereas risk normalization produces the quasi-arithmetic mean
  \cM_g(z)=g^{-1}\!\left(\frac1n\sum_i g(z_i)\right).
  \label{eq:mean-transform}
 \end{equation}
-For $g(z)=e^z$, the two differ by $\log n$. For the increasing logistic
-generator $g(z)=\log(1+e^z)$, the second transform is nonconvex at every
-heterogeneous score vector.
+For $g(z)=e^z$, the two differ by $\log n$. For the increasing logistic generator $g(z)=\log(1+e^z)$, the second transform is nonconvex at every heterogeneous score vector.
 
-This distinction yields two different failures. First, a fixed ten-point
-logistic dataset contradicts the averaged-risk theorem. Second, for the
-exponential loss, where the averaged theorem is valid, a three-point dataset
-separates the last iterate from the parameter average by opposite
-exponential factors at the stated burn-in.
+This distinction yields two different failures. First, a fixed ten-point logistic dataset contradicts the averaged-risk theorem. Second, for the exponential loss, where the averaged theorem is valid, a three-point dataset separates the last iterate from the parameter average by opposite exponential factors at the stated burn-in.
 
 \paragraph{Contributions.}
 Our results are entirely theoretical.
 \begin{enumerate}
 \item We trace the logistic convexity failure to the exact sum-to-mean
-normalization step. We use the classical convexity characterization of
-quasi-arithmetic means \citep{pales2021envelopes} rather than claiming this
-geometry as new.
+normalization step. We use the classical convexity characterization of quasi-arithmetic means \citep{pales2021envelopes} rather than claiming this geometry as new.
 \item We construct one hard point and nine easy points in $\R^2$. At the
-claimed burn-in, their averaged logistic risk satisfies
-$\cL(\bar w_5)/\eta\to1/50$, while the claimed bound is
-$e^{-11\eta/120}$.
+claimed burn-in, their averaged logistic risk satisfies $\cL(\bar w_5)/\eta\to1/50$, while the claimed bound is $e^{-11\eta/120}$.
 \item We separate convexity from Lipschitzness for inverse-loss means and
-prove a corrected loss-class theorem. For every valid loss, it gives
-$\cL(\bar w_t)\le \ell(\gamma^2\eta/2)$ after burn-in. Exponential loss is
-valid with Lipschitz constant one. Logistic loss is one-Lipschitz but
-nonconvex.
+prove a corrected loss-class theorem. For every valid loss, it gives $\cL(\bar w_t)\le \ell(\gamma^2\eta/2)$ after burn-in. Exponential loss is valid with Lipschitz constant one. Logistic loss is one-Lipschitz but nonconvex.
 \item We exhibit an exact five-state transverse cycle for exponential loss.
-A finite-temperature theorem gives, at $T=1/\gamma^2$,
-\[
- \cL(w_T)\ge \tfrac13e^{\eta c/2},
- \qquad
- \cL(\bar w_T)\le e^{-\eta/(2T)}.
-\]
-Thus a best-iterate consequence of averaging cannot be replaced by the last
-iterate at the same burn-in.
+A finite-temperature theorem gives, at $T=1/\gamma^2$, \[ \cL(w_T)\ge \tfrac13e^{\eta c/2}, \qquad \cL(\bar w_T)\le e^{-\eta/(2T)}. \] Thus a best-iterate consequence of averaging cannot be replaced by the last iterate at the same burn-in.
 \end{enumerate}
 
 \section{Setup and the Normalization Fault Line}
 \label{sec:geometry}
 
-Let $a_i=y_ix_i\in\R^d$ be signed examples with $\|a_i\|\le1$. Assume there
-is a unit vector $w^\star$ such that
+Let $a_i=y_ix_i\in\R^d$ be signed examples with $\|a_i\|\le1$. Assume there is a unit vector $w^\star$ such that
 \begin{equation}
  \ip{a_i}{w^\star}\ge\gamma>0
  \quad\text{for every }i.
  \label{eq:margin}
 \end{equation}
-The maximum feasible value is the dataset margin. For a positive decreasing
-loss $\ell$, define
-\[
- \cL(w)=\frac1n\sum_{i=1}^n\ell(\ip{a_i}{w}),
- \qquad
- \Phi(w)=-\ell^{-1}(\cL(w)).
-\]
-The risk-adaptive update is exactly
+The maximum feasible value is the dataset margin. For a positive decreasing loss $\ell$, define \[ \cL(w)=\frac1n\sum_{i=1}^n\ell(\ip{a_i}{w}), \qquad \Phi(w)=-\ell^{-1}(\cL(w)). \] The risk-adaptive update is exactly
 \begin{equation}
                   w_{t+1}=w_t-\eta\nabla\Phi(w_t),
                   \qquad w_0=0.
  \label{eq:transformed-gd}
 \end{equation}
-For logistic loss, $\Phi(w)=\log(e^{\cL(w)}-1)$. For exponential loss,
-$\Phi(w)=\log\cL(w)$.
+For logistic loss, $\Phi(w)=\log(e^{\cL(w)}-1)$. For exponential loss, $\Phi(w)=\log\cL(w)$.
 
 Put $g(z)=\ell(-z)$. Then $g$ is increasing and
 \begin{equation}
@@ -154,24 +96,17 @@ Put $g(z)=\ell(-z)$. Then $g$ is increasing and
  \qquad (Aw)_i=\ip{a_i}{w}.
  \label{eq:quasi-objective}
 \end{equation}
-We first record the exact local criterion. It is a direct Hessian form of the
-classical quasi-arithmetic-mean characterization
-\citep{pales2021envelopes}.
+We first record the exact local criterion. It is a direct Hessian form of the classical quasi-arithmetic-mean characterization \citep{pales2021envelopes}.
 
 \begin{proposition}[Inverse-mean geometry]
 \label{prop:geometry}
-Suppose $g'>0$ and $g''>0$. Define
-\[
- H(s)=\frac{g'(g^{-1}(s))^2}{g''(g^{-1}(s))}.
-\]
-At $z\in\R^n$, $\cM_g$ is convex if and only if
+Suppose $g'>0$ and $g''>0$. Define \[ H(s)=\frac{g'(g^{-1}(s))^2}{g''(g^{-1}(s))}. \] At $z\in\R^n$, $\cM_g$ is convex if and only if
 \begin{equation}
  H\!\left(\frac1n\sum_i g(z_i)\right)
  \ge \frac1n\sum_i H(g(z_i)).
  \label{eq:H-jensen}
 \end{equation}
-It is convex for every arity and score vector if and only if $H$ is concave.
-Equivalently, $g'/g''$ is positive and concave.
+It is convex for every arity and score vector if and only if $H$ is concave. Equivalently, $g'/g''$ is positive and concave.
 \end{proposition}
 
 For completeness, if $m=\cM_g(z)$ and $v_i=g'(z_i)$, then
@@ -181,48 +116,31 @@ For completeness, if $m=\cM_g(z)$ and $v_i=g'(z_i)$, then
  -\frac{g''(m)vv^\top}{n^2g'(m)^3}.
  \label{eq:hessian}
 \end{equation}
-The rank-one criterion for positive semidefiniteness is exactly
-\eqref{eq:H-jensen}. The supplement gives all equivalences.
+The rank-one criterion for positive semidefiniteness is exactly \eqref{eq:H-jensen}. The supplement gives all equivalences.
 
 For increasing logistic $g(z)=\log(1+e^z)$,
 \begin{equation}
  H(s)=e^s-1,
  \label{eq:logistic-H}
 \end{equation}
-which is strictly convex. Thus its inverse mean is nonconvex whenever the
-scores are unequal. For the exponential generator, $H(s)=s$, and both
-normalizations are convex.
+which is strictly convex. Thus its inverse mean is nonconvex whenever the scores are unequal. For the exponential generator, $H(s)=s$, and both normalizations are convex.
 
-The source of the discrepancy can also be seen directly in the proof of the
-conference version \citep[Lemma G.1]{zhang2025arbitrarily}. It introduces
-$h=\ell/n$ and invokes superadditivity after writing an inverse at
-$\sum_i h(z_i)$. However,
+The source of the discrepancy can also be seen directly in the proof of the conference version \citep[Lemma G.1]{zhang2025arbitrarily}. It introduces $h=\ell/n$ and invokes superadditivity after writing an inverse at $\sum_i h(z_i)$. However,
 \begin{equation}
  h^{-1}\!\left(\sum_i h(z_i)\right)
  =\ell^{-1}\!\left(\sum_i\ell(z_i)\right),
  \label{eq:normalization-identity}
 \end{equation}
-not $\ell^{-1}(n^{-1}\sum_i\ell(z_i))$. The left side of
-\eqref{eq:normalization-identity} is the generalized sum analyzed by
-\citet{ji2021primaldual}. The displayed objective in
-\eqref{eq:quasi-objective} is the mean.
+not $\ell^{-1}(n^{-1}\sum_i\ell(z_i))$. The left side of \eqref{eq:normalization-identity} is the generalized sum analyzed by \citet{ji2021primaldual}. The displayed objective in \eqref{eq:quasi-objective} is the mean.
 
 \section{A Logistic Contradiction}
 \label{sec:logistic}
 
-The nonconvexity is algorithmically consequential on the smallest useful
-kind of construction: two directions with unequal multiplicities.
+The nonconvexity is algorithmically consequential on the smallest useful kind of construction: two directions with unequal multiplicities.
 
 \begin{theorem}[Averaged logistic failure]
 \label{thm:logistic}
-Let all labels be positive and take ten unit examples in $\R^2$: one copy of
-\[
- h=(1,-2)/\sqrt5
-\]
-and nine copies of $e=(1,2)/\sqrt5$. Their maximum margin is
-$\gamma=1/\sqrt5$. Run \eqref{eq:transformed-gd} with logistic loss and base
-scale $\eta$. For
-$\bar w_5=6^{-1}\sum_{t=0}^5w_t$,
+Let all labels be positive and take ten unit examples in $\R^2$: one copy of \[ h=(1,-2)/\sqrt5 \] and nine copies of $e=(1,2)/\sqrt5$. Their maximum margin is $\gamma=1/\sqrt5$. Run \eqref{eq:transformed-gd} with logistic loss and base scale $\eta$. For $\bar w_5=6^{-1}\sum_{t=0}^5w_t$,
 \begin{equation}
  \frac{h^\top\bar w_5}{\eta}\to-\frac15,
  \qquad
@@ -240,10 +158,7 @@ fails for all sufficiently large $\eta$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-The midpoint $(h+e)/2=(1/\sqrt5,0)$ certifies the maximum margin. Let
-$\bar a=(h+9e)/10$. At initialization, the adaptive multiplier and logistic
-derivative cancel so that $w_1=\eta\bar a$. For each fixed $1\le t\le5$,
-induction gives
+The midpoint $(h+e)/2=(1/\sqrt5,0)$ certifies the maximum margin. Let $\bar a=(h+9e)/10$. At initialization, the adaptive multiplier and logistic derivative cancel so that $w_1=\eta\bar a$. For each fixed $1\le t\le5$, induction gives
 \begin{equation}
  \frac{w_t}{\eta}\longrightarrow
  \theta_t=\bar a+\frac{t-1}{10}h.
@@ -256,20 +171,10 @@ Indeed, the limiting hard and easy margins are
  e^\top\theta_t=\frac{45-3t}{50}>0.
  \label{eq:theta-margins}
 \end{equation}
-The next transformed gradient therefore places asymptotic weight one on the
-single hard point and zero on the easy points, adding $h/10$ to the scaled
-iterate. Averaging \eqref{eq:theta-margins} yields the first two limits in
-\eqref{eq:logistic-limits}. The hard point contributes
-$\log(1+e^{\eta/5+o(\eta)})/10$, which gives the risk limit. Finally,
-$\gamma^2(5+1)=6/5$, so the claimed exponent is
-$((6/5)^2-1)/(4(6/5))=11/120$. The two sides of
-\eqref{eq:false-bound} have incompatible limits.
+The next transformed gradient therefore places asymptotic weight one on the single hard point and zero on the easy points, adding $h/10$ to the scaled iterate. Averaging \eqref{eq:theta-margins} yields the first two limits in \eqref{eq:logistic-limits}. The hard point contributes $\log(1+e^{\eta/5+o(\eta)})/10$, which gives the risk limit. Finally, $\gamma^2(5+1)=6/5$, so the claimed exponent is $((6/5)^2-1)/(4(6/5))=11/120$. The two sides of \eqref{eq:false-bound} have incompatible limits.
 \end{proof}
 
-At the finite value $\eta=100$, direct iteration gives
-$\cL(\bar w_5)=1.872025$, while \eqref{eq:false-bound} is below
-$1.05\times10^{-4}$. The analytic limit, not this computation, proves the
-contradiction.
+At the finite value $\eta=100$, direct iteration gives $\cL(\bar w_5)=1.872025$, while \eqref{eq:false-bound} is below $1.05\times10^{-4}$. The analytic limit, not this computation, proves the contradiction.
 
 \section{What the Averaging Proof Does Guarantee}
 \label{sec:corrected}
@@ -282,16 +187,11 @@ Convexity is only one required property. Define
  \frac{n^{-1}\sum_iJ(s_i)}{J(n^{-1}\sum_i s_i)},
  \label{eq:Cg}
 \end{equation}
-where the supremum is over values in the range of $g$. The coordinate
-derivatives of $\cM_g$ are positive and sum to the ratio in
-\eqref{eq:Cg}. Thus $\Phi$ is $C_g$-Lipschitz when the signed examples are in
-the unit ball. Concavity of $J$ is a simple sufficient condition for
-$C_g\le1$.
+where the supremum is over values in the range of $g$. The coordinate derivatives of $\cM_g$ are positive and sum to the ratio in \eqref{eq:Cg}. Thus $\Phi$ is $C_g$-Lipschitz when the signed examples are in the unit ball. Concavity of $J$ is a simple sufficient condition for $C_g\le1$.
 
 \begin{theorem}[Corrected inverse-mean guarantee]
 \label{thm:corrected}
-Assume \eqref{eq:margin}, $H$ is concave, and $C=C_g<\infty$. Let
-$N=t+1$, $x=\gamma^2N$, and suppose $x\ge C/2$. Then
+Assume \eqref{eq:margin}, $H$ is concave, and $C=C_g<\infty$. Let $N=t+1$, $x=\gamma^2N$, and suppose $x\ge C/2$. Then
 \begin{equation}
  \Phi(\bar w_t)\le-\frac\eta2(x-C),
  \qquad
@@ -306,42 +206,21 @@ In particular, for every $t\ge C/\gamma^2$,
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Write $\nabla\Phi(w)=-\sum_iq_i a_i$, where $q_i>0$ and
-$s=\sum_iq_i\le C$. Then $\|\nabla\Phi(w)\|\le s$ and
-$\ip{\nabla\Phi(w)}{w^\star}\le-\gamma s$. The comparator
-$u_2=C\eta w^\star/(2\gamma)$ cancels the quadratic update term:
-\[
- 2\ip{\nabla\Phi(w)}{u_2}+\eta\|\nabla\Phi(w)\|^2
- \le-C\eta s+\eta s^2\le0.
-\]
-Convexity and telescoping against $u=u_1+u_2$ give
-\[
- \frac1N\sum_{k=0}^{N-1}\Phi(w_k)
- \le\Phi(u_1)+\frac{\|u_1+u_2\|^2}{2\eta N}.
-\]
-Choose $u_1=\eta(x-C/2)w^\star/\gamma$. Since
-$\Phi(u_1)\le-\gamma\|u_1\|$, the right side equals
-$-\eta(x-C)/2$. Jensen's inequality proves \eqref{eq:corrected-phi}. If
-$t\ge C/\gamma^2$, then $x-C\ge\gamma^2$, and monotonicity of $g$ proves
-\eqref{eq:corrected-risk}.
+Write $\nabla\Phi(w)=-\sum_iq_i a_i$, where $q_i>0$ and $s=\sum_iq_i\le C$. Then $\|\nabla\Phi(w)\|\le s$ and $\ip{\nabla\Phi(w)}{w^\star}\le-\gamma s$. The comparator $u_2=C\eta w^\star/(2\gamma)$ cancels the quadratic update term: \[ 2\ip{\nabla\Phi(w)}{u_2}+\eta\|\nabla\Phi(w)\|^2 \le-C\eta s+\eta s^2\le0. \] Convexity and telescoping against $u=u_1+u_2$ give \[ \frac1N\sum_{k=0}^{N-1}\Phi(w_k) \le\Phi(u_1)+\frac{\|u_1+u_2\|^2}{2\eta N}. \] Choose $u_1=\eta(x-C/2)w^\star/\gamma$. Since $\Phi(u_1)\le-\gamma\|u_1\|$, the right side equals $-\eta(x-C)/2$. Jensen's inequality proves \eqref{eq:corrected-phi}. If $t\ge C/\gamma^2$, then $x-C\ge\gamma^2$, and monotonicity of $g$ proves \eqref{eq:corrected-risk}.
 \end{proof}
 
-For exponential loss, $J(s)=H(s)=s$ and $C=1$. The valid averaged theorem
-therefore survives, with the sharper post-burn-in exponent in
-\eqref{eq:corrected-risk}. For logistic loss,
+For exponential loss, $J(s)=H(s)=s$ and $C=1$. The valid averaged theorem therefore survives, with the sharper post-burn-in exponent in \eqref{eq:corrected-risk}. For logistic loss,
 \begin{equation}
  J(s)=1-e^{-s} \text{ is concave},
  \qquad H(s)=e^s-1\ \text{ is convex}.
  \label{eq:separation}
 \end{equation}
-This exactly separates the true one-Lipschitz statement from the false
-convexity statement.
+This exactly separates the true one-Lipschitz statement from the false convexity statement.
 
 \section{The Exponential Last Iterate Can Be Exponentially Bad}
 \label{sec:last}
 
-The exponential branch is convex, but this does not make its last iterate
-comparable to its parameter average at burn-in. Let
+The exponential branch is convex, but this does not make its last iterate comparable to its parameter average at burn-in. Let
 \begin{equation}
  u_1=(-8,-2)/9,
  \quad u_2=(0,9)/9,
@@ -352,19 +231,7 @@ All have norm at most one and $u_1+2u_2+2u_3=0$.
 
 \begin{theorem}[Last-iterate exponential separation]
 \label{thm:last}
-Fix an integer $m\ge10$ and set $T=5m$, $\gamma=T^{-1/2}$, and
-$r=(1-\gamma^2)^{1/2}$. Take
-\[
-                    a_i=(\gamma,r u_i)\in\R^3.
-\]
-The maximum margin of these three positive examples is exactly $\gamma$.
-Define
-\[
- \Delta=\frac1{243},
- \qquad
- c_m=\frac{25m-248}{1215m}>0.
-\]
-If
+Fix an integer $m\ge10$ and set $T=5m$, $\gamma=T^{-1/2}$, and $r=(1-\gamma^2)^{1/2}$. Take \[ a_i=(\gamma,r u_i)\in\R^3. \] The maximum margin of these three positive examples is exactly $\gamma$. Define \[ \Delta=\frac1{243}, \qquad c_m=\frac{25m-248}{1215m}>0. \] If
 \begin{equation}
  \eta r^2\ge\frac2\Delta
  \log\max\left\{\frac{16T}{\Delta},\frac{8T}{c_m}\right\},
@@ -379,9 +246,7 @@ then exponential-loss adaptive GD satisfies
 \end{equation}
 \end{theorem}
 
-The separator $e_1$ attains margin $\gamma$. Conversely, weights
-$(1,2,2)/5$ combine the signed examples to $(\gamma,0,0)$, proving exactness.
-For exponential loss, $\Phi=\log\cL$. Write
+The separator $e_1$ attains margin $\gamma$. Conversely, weights $(1,2,2)/5$ combine the signed examples to $(\gamma,0,0)$, proving exactness. For exponential loss, $\Phi=\log\cL$. Write
 \begin{equation}
  w_t=\eta(\gamma t,r z_t^{(\eta)}).
  \label{eq:z-decomposition}
@@ -394,9 +259,7 @@ The transverse recursion is
  e^{-\eta r^2\ip{u_i}{z_t^{(\eta)}}}.
  \label{eq:soft-herding}
 \end{equation}
-At zero temperature, the first update is the uniform mean. Every later update
-selects the unique minimum-score vector. With $s_t=27z_t$, one period is
-shown in Table~\ref{tab:cycle}.
+At zero temperature, the first update is the uniform mean. Every later update selects the unique minimum-score vector. With $s_t=27z_t$, one period is shown in Table~\ref{tab:cycle}.
 
 \begin{table}[t]
 \centering
@@ -423,89 +286,42 @@ The last update returns to the first state. At every $T=5m$,
  \min_i\ip{u_i}{z_T}=-\frac{248}{243}.
  \label{eq:cycle-support}
 \end{equation}
-Since $\gamma^2T=1$, the smallest normalized data margin at zero temperature
-is
+Since $\gamma^2T=1$, the smallest normalized data margin at zero temperature is
 \begin{equation}
  1-(1-1/T)\frac{248}{243}=-c_m.
  \label{eq:negative-margin}
 \end{equation}
 
-It remains to justify finite temperature. The smallest selected-versus-runner
-up gap in Table~\ref{tab:cycle} is $\Delta$. If
-$\|z_t^{(\eta)}-z_t\|\le\Delta/4$, the wrong softmax mass is at most
-$2e^{-\eta r^2\Delta/2}$. One update therefore adds at most four times this
-quantity to the state error. The first update agrees exactly, so
+It remains to justify finite temperature. The smallest selected-versus-runner up gap in Table~\ref{tab:cycle} is $\Delta$. If $\|z_t^{(\eta)}-z_t\|\le\Delta/4$, the wrong softmax mass is at most $2e^{-\eta r^2\Delta/2}$. One update therefore adds at most four times this quantity to the state error. The first update agrees exactly, so
 \begin{equation}
  \|z_t^{(\eta)}-z_t\|
  \le4t e^{-\eta r^2\Delta/2}.
  \label{eq:soft-error}
 \end{equation}
-Condition \eqref{eq:temperature-condition} keeps the induction valid and
-makes the final error at most $c_m/2$. Some example then has margin at most
-$-\eta c_m/2$, proving the first bound in \eqref{eq:last-separation}. The
-second follows from Theorem~\ref{thm:corrected} with $C=1$ and
-$\gamma^2=1/T$.
+Condition \eqref{eq:temperature-condition} keeps the induction valid and makes the final error at most $c_m/2$. Some example then has margin at most $-\eta c_m/2$, proving the first bound in \eqref{eq:last-separation}. The second follows from Theorem~\ref{thm:corrected} with $C=1$ and $\gamma^2=1/T$.
 
-For $m=20$, one has $T=100$ and $c_m=7/675$. The sufficient threshold in
-\eqref{eq:temperature-condition} is below $6320$. At $\eta=10^4$, direct
-iteration gives $\log\cL(w_T)=102.605$ and minimum margin $-103.704$.
+For $m=20$, one has $T=100$ and $c_m=7/675$. The sufficient threshold in \eqref{eq:temperature-condition} is below $6320$. At $\eta=10^4$, direct iteration gives $\log\cL(w_T)=102.605$ and minimum margin $-103.704$.
 
 \section{Related Work and Scope}
 \label{sec:related}
 
 \paragraph{Large steps.}
-Ordinary constant-step logistic GD converges after an unstable phase
-\citep{wu2023implicit,wu2024large}. Recent refinements cover general
-Fenchel--Young losses \citep{bao2025anystepsize}, low-dimensional transition
-times \citep{crawshaw2026tight}, and stable increasing schedules
-\citep{kale2026exponential}. These algorithms do not optimize the inverse
-empirical loss in \eqref{eq:quasi-objective}. Their guarantees are not
-contradicted here. The catastrophic exponential-loss example of
-\citet{wu2023implicit} concerns ordinary GD, whose gradient is unbounded in
-the relevant regime. Our construction concerns bounded-gradient
-log-sum-exp GD and compares its last parameter with its parameter average.
+Ordinary constant-step logistic GD converges after an unstable phase \citep{wu2023implicit,wu2024large}. Recent refinements cover general Fenchel--Young losses \citep{bao2025anystepsize}, low-dimensional transition times \citep{crawshaw2026tight}, and stable increasing schedules \citep{kale2026exponential}. These algorithms do not optimize the inverse empirical loss in \eqref{eq:quasi-objective}. Their guarantees are not contradicted here. The catastrophic exponential-loss example of \citet{wu2023implicit} concerns ordinary GD, whose gradient is unbounded in the relevant regime. Our construction concerns bounded-gradient log-sum-exp GD and compares its last parameter with its parameter average.
 
 \paragraph{Generalized sums and means.}
-The primal-dual analysis of \citet{ji2021primaldual} correctly uses the
-unnormalized generalized sum \eqref{eq:sum-transform}. Convex
-quasi-arithmetic means were characterized before this optimization setting
-\citep{pales2021envelopes}. Our contribution is the normalization diagnosis,
-the algorithmic counterexample, and the corrected risk theorem.
+The primal-dual analysis of \citet{ji2021primaldual} correctly uses the unnormalized generalized sum \eqref{eq:sum-transform}. Convex quasi-arithmetic means were characterized before this optimization setting \citep{pales2021envelopes}. Our contribution is the normalization diagnosis, the algorithmic counterexample, and the corrected risk theorem.
 
 \paragraph{Herding and last iterates.}
-The zero-temperature recursion is a herding dynamic. Cycling and convergence
-of averaged moments are classical \citep{gelfand2010herding}, and herding is
-closely related to conditional gradient \citep{bach2012herding} and
-discrepancy minimization \citep{harvey2014herding}. We use this structure to
-obtain a strict rational cycle, then prove a finite-temperature softmax
-transfer and a classification-risk separation. Generic last-iterate lower
-bounds for convex optimization address different logarithmic rate gaps
-\citep{kornowski2025last}.
+The zero-temperature recursion is a herding dynamic. Cycling and convergence of averaged moments are classical \citep{gelfand2010herding}, and herding is closely related to conditional gradient \citep{bach2012herding} and discrepancy minimization \citep{harvey2014herding}. We use this structure to obtain a strict rational cycle, then prove a finite-temperature softmax transfer and a classification-risk separation. Generic last-iterate lower bounds for convex optimization address different logarithmic rate gaps \citep{kornowski2025last}.
 
 \paragraph{Consequences and limits.}
-Theorem~\ref{thm:logistic} invalidates the stated linear logistic
-averaged-iterate theorem and any generic theorem that lists logistic loss by
-the same convexity argument. The two-layer proof in the same line of work
-also invokes this convexity. We conclude only that the proof is invalid as
-written, not that its network theorem is false. The exponential averaged
-result and the independent oracle lower bounds are unaffected.
+Theorem~\ref{thm:logistic} invalidates the stated linear logistic averaged-iterate theorem and any generic theorem that lists logistic loss by the same convexity argument. The two-layer proof in the same line of work also invokes this convexity. We conclude only that the proof is invalid as written, not that its network theorem is false. The exponential averaged result and the independent oracle lower bounds are unaffected.
 
-Theorem~\ref{thm:last} rules out an exponentially small last-iterate bound at
-the exact $1/\gamma^2$ burn-in. It does not exclude a last-iterate theorem
-after a larger constant multiple of $1/\gamma^2$. The construction uses
-three examples and dimension three, but its sufficient base scale grows as
-$O(\log T)$ for large $m$.
+Theorem~\ref{thm:last} rules out an exponentially small last-iterate bound at the exact $1/\gamma^2$ burn-in. It does not exclude a last-iterate theorem after a larger constant multiple of $1/\gamma^2$. The construction uses three examples and dimension three, but its sufficient base scale grows as $O(\log T)$ for large $m$.
 
 \section{Conclusion}
 
-Inverse-loss normalization is benign for exponential loss and structural for
-logistic loss. Replacing a generalized sum by an empirical mean changes the
-curvature class, even though the resulting objective remains one-Lipschitz.
-The corrected criterion preserves exactly the averaged guarantees supported
-by convexity. Within that surviving class, a finite-temperature herding cycle
-shows why parameter averaging cannot be removed at the stated burn-in. Large
-adaptive steps can make the average exponentially good while making the last
-iterate exponentially bad.
+Inverse-loss normalization is benign for exponential loss and structural for logistic loss. Replacing a generalized sum by an empirical mean changes the curvature class, even though the resulting objective remains one-Lipschitz. The corrected criterion preserves exactly the averaged guarantees supported by convexity. Within that surviving class, a finite-temperature herding cycle shows why parameter averaging cannot be removed at the stated burn-in. Large adaptive steps can make the average exponentially good while making the last iterate exponentially bad.
 
 \bibliography{references}
 
